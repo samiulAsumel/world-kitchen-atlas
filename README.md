@@ -2,6 +2,8 @@
 
 A global culinary encyclopedia organized by continent → country → dish, with history, occasion, and traditional drink pairings for every entry.
 
+**Live:** [kitchenatlas.pages.dev](https://kitchenatlas.pages.dev)
+
 Build spec: [`docs/RECIPE_SITE_REBUILD_INSTRUCTION.md`](docs/RECIPE_SITE_REBUILD_INSTRUCTION.md).
 
 ## Stack
@@ -103,9 +105,15 @@ deploy time alongside the GitHub PAT / KV namespace / domain decisions above:
 
 ## Status
 
-Phase 2 (data layer + Worker read endpoint) complete: recipe schema (`lib/types/recipe.ts`), the
-Worker above, and the build-time loader are wired into `generateStaticParams` for the continent/
-country/dish routes — verified end-to-end against a stub API returning one seeded dish (see above).
-The real data repo has no content yet, so **`npm run build` will currently fail** until at least
-one recipe is added; see the hard requirement noted above. Real UI wiring is Phase 3+. See Section
-9 of the build spec for the remaining phases.
+Deployed and live on Cloudflare Pages. The recipe data layer, the Worker (public read API, admin
+authentication and CRUD, visit tracking) and the admin panel are all implemented, and the site has
+English and Bangla routes.
+
+- **Content:** Asia is live with 7 countries (India, Bangladesh, China, Pakistan, Sri Lanka, Nepal,
+  Bhutan) and 295 dish pages, each with a visible confidence rating. Europe, Africa, the Americas and
+  Oceania are marked "coming soon" rather than faked in.
+- **Known gaps:** recipes added through the admin panel appear only after Cloudflare Pages rebuilds
+  (the data-repo-to-deploy hook is still deferred), and the repository has no automated test suite
+  yet — `npm run lint` is the only automated check.
+
+See Section 9 of the build spec for the remaining phases.
