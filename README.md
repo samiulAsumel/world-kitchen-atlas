@@ -117,3 +117,7 @@ English and Bangla routes.
   yet — `npm run lint` is the only automated check.
 
 See Section 9 of the build spec for the remaining phases.
+
+## Author
+
+Designed & developed by [samiulAsumel](https://github.com/samiulAsumel) · Built with Claude Code

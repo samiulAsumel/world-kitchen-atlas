@@ -22,6 +22,7 @@ export function SiteFooter(): React.JSX.Element {
     <footer lang={locale === "bn" ? "bn" : undefined} className="border-t border-clay-line bg-clay-line/5">
       <div className="mx-auto max-w-6xl px-6 py-10 font-meta text-xs text-ink/50">
         <span onClick={handleClick}>{dict.footer.copyright(new Date().getFullYear())}</span>
+        <p lang="en">Designed &amp; developed by samiulAsumel · Built with Claude Code</p>
       </div>
     </footer>
   );
